@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "npu-monitor",
+  "name": "NPU Monitor",
+  "version": "0.2.1",
+  "description": "Monitor Ascend A3 and A5 servers over SSH. Filter by group and model, then inspect utilization, HBM and process counts.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "npu-monitor",
+        "title": "NPU Monitor",
+        "icon": "activity",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
